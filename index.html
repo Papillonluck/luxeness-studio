@@ -2622,7 +2622,9 @@ window.mxGo=go;document.getElementById('mx-prev').onclick=function(){go(i-1)};do
 (function(){var n=document.querySelector('#my-writing .pc-n');if(!n||!window.mxGo)return;
 var map={1:0,2:1};var last=null;
 function sync(){var k=parseInt(n.textContent,10);if(k in map&&k!==last){window.mxGo(map[k])}last=k}
-new MutationObserver(sync).observe(n,{childList:true,characterData:true,subtree:true});})();
+new MutationObserver(sync).observe(n,{childList:true,characterData:true,subtree:true});
+var tr=document.querySelector('#my-writing .pc-track');
+['mx-prev','mx-next'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){if(!tr)return;var k=parseInt(document.getElementById('mx-n').textContent,10)-1;var cd=tr.children[0];tr.scrollTo({left:k*(cd.offsetWidth+16),behavior:'smooth'})})});})();
 </script>
 <style>#mx-box .pstat-h,#mx-box .pstat-g,#mx-img,#mx-s{transition:opacity .25s}</style></body>
 </html>
